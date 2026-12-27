@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0744ed">
+<title>砍需求！ · 产品经理生存战</title>
+<meta name="description" content="老板就改一点点。你有 3 颗心、1 把刀、8 个不听话的 Agent。划掉红色脑洞，放过绿色刚需。">
+<meta property="og:title" content="砍需求！ · 产品经理生存战">
+<meta property="og:description" content="当产品经理，能活到下班吗？">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/pm-slash/art/cover.webp">
+<link rel="icon" href="art/icon.png">
+<link rel="preload" href="fonts/heavy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/cover.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="sound-on" viewBox="0 0 24 24"><path d="M2 8h4l6-5v18l-6-5H2Z" fill="currentColor"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="sound-off" viewBox="0 0 24 24"><path d="M2 8h4l6-5v18l-6-5H2Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="M6 3H2q0 9 7 9m9-9h4q0 9-7 9M12 15v5M6 21h12"/><path d="M6 2h12v6q0 7-6 7T6 8Z" fill="currentColor"/></symbol>
+<symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="5" stroke-linecap="butt"/></symbol>
+<symbol id="news" viewBox="0 0 24 24"><path d="M2 7v12q0 2 2 2h16q2 0 2-2V3H6v15q0 3-2 3M10 8h8m-8 4h8m-8 4h4"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path stroke-width="3" d="M4 11a8 8 0 1 1 3 8M4 4v7h7"/></symbol>
+<symbol id="home-icon" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="share-icon" viewBox="0 0 24 24"><path d="M3 13v8h18v-8M12 15V2m-5 5 5-5 5 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke-width="3.5"/></symbol>
+<symbol id="play-icon" viewBox="0 0 32 24"><path d="m3 2 11 10L3 22h10l11-10L13 2ZM20 2l10 10-10 10" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="desktop" aria-hidden="true">
+  <div class="staff">
+    <div class="band"></div><div class="idcard">
+      <div class="slot"></div><div class="corp"><b>牛马科技</b><i>996 INC.</i></div>
+      <div class="photo"><img src="art/goose0.webp" alt=""></div>
+      <div class="job">产品经理</div>
+      <div class="serial">NO. PM-0001</div>
+      <div class="bars"></div><div class="stamp">试用期</div>
+    </div>
+  </div>
+  <div class="desk">
+    <div class="note">
+      <div class="tape"></div>
+      <strong>上岗须知</strong>
+      <p><i class="tiny red"></i> 红色脑洞，砍！</p>
+      <p><i class="tiny green"></i> 绿色刚需，留！</p>
+      <p><span class="sketch">✷</span> 最后狂砍老板的<br>“一点点小改动”</p>
+    </div>
+    <div class="qr"><img src="art/qr.png" alt="">扫码上班</div>
+  </div>
+</div>
+<main id="stage" data-scene="home">
+  <canvas id="game" aria-label="砍需求游戏区，划掉红色脑洞，放过绿色刚需"></canvas>
+  <section id="home">
+    <h1 class="sr">砍需求！产品经理生存战</h1>
+    <img class="cover" src="art/cover.webp" fetchpriority="high" alt="砍需求！老板甩来加个 AI 和要爆款两张红单">
+    <div class="tag">产品经理生存战</div>
+    <div id="twinkle" aria-hidden="true"></div>
+    <div id="challenge" hidden></div>
+    <div class="action">
+      <button id="start" class="primary" disabled><span>正在就位</span><svg><use href="#play-icon"/></svg></button>
+      <div class="how"><i class="tiny red"></i>划掉脑洞<span></span><i class="tiny green"></i>放过刚需</div>
+    </div>
+    <footer>
+      <div class="best"><svg><use href="#award"/></svg>最高分 <span id="best">0</span></div>
+      <button class="report"><svg><use href="#news"/></svg>招聘小报<i></i></button>
+    </footer>
+  </section>
+  <button id="mute" class="round" aria-label="关闭声音"><svg><use href="#sound-on"/></svg></button>
+  <button id="pause" class="round" aria-label="暂停游戏" hidden><svg><use href="#pause-icon"/></svg></button>
+  <section id="end" hidden>
+    <div class="sr" role="status" id="verdict"></div>
+    <div class="endButtons"><button id="again" class="primary"><svg><use href="#retry"/></svg><span>再砍一局</span></button>
+    <button id="share" class="primary cream"><svg><use href="#share-icon"/></svg><span>晒战报</span></button></div>
+    <footer><button class="back"><svg><use href="#home-icon"/></svg>回到首页</button><button class="report"><svg><use href="#news"/></svg>招聘小报</button></footer>
+  </section>
+  <section id="break" class="shade" hidden>
+    <div class="sheet rest">
+      <img src="art/goose0.webp" alt=""><h2>带薪摸鱼中</h2>
+      <p>划掉红色脑洞，放过绿色刚需。<br>漏砍或误伤会扣一颗心。<br>一刀多砍有加分，连砍 6 单回一颗心。</p>
+      <button class="primary" id="resume">继续上班</button>
+      <div class="linkbar"><button class="back">回到首页</button><button id="switch">关闭声音</button></div>
+    </div>
+  </section>
+  <section id="market" class="shade" hidden>
+    <article class="sheet paper">
+      <button class="round close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <small>2026.12  /  产品经理特刊</small>
+      <h2>招聘小报</h2>
+      <div class="issue">
+        <h3>岗位翻倍，你当两个人用？</h3>
+        <p>2026 年 1—7 月，脉脉平台新经济行业 AI 产品经理岗位量同比增长 <b>120.54%</b>。这是平台岗位数据。</p>
+        <a href="https://www.jingjiribao.cn/static/detail.jsp?id=683574" rel="noopener noreferrer" target="_blank">经济日报 · 09.16 ↗</a>
+        <h3>一个实习生带八个 Agent</h3>
+        <p>脉脉 1—10 月统计中，Agent 应用排在产品岗 AI 技能要求首位。百度一则实习招聘也写到了多智能体协作和人工介入。</p>
+        <a href="https://www.cet.com.cn/cms/show-10685579.html" target="_blank" rel="noopener noreferrer">中国经济新闻网 · 12.16 ↗</a>
+        <a href="https://talent.baidu.com/jobs/detail/INTERN/94ab1ee2-45c7-4522-8292-f971fb496c2b" target="_blank" rel="noopener noreferrer">百度招聘 · 10.26 ↗</a>
+        <h3>AI 给自己打了 100 分</h3>
+        <p>百度的 AI 评测产品经理还要建评测集，校准 AI 和真人的评分。“人工复核”这张绿单可得留着。</p>
+        <a href="https://talent.baidu.com/jobs/detail/SOCIAL/2a4f38b9-7cbe-43c4-ac0b-57f956d43cfd" target="_blank" rel="noopener noreferrer">百度招聘 · 10.20 ↗</a>
+      </div>
+      <div class="fine">标题和剧情为戏仿，游戏公司及角色均属虚构。</div>
+    </article>
+  </section>
+  <section id="sharing" class="shade" hidden>
+    <div class="sheet shareSheet">
+      <button class="round close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <img id="poster" alt="本局产品经理战报，可长按保存">
+      <div class="linkbar"><a id="download" download="砍需求-战报.png">保存战报</a><button id="copy">复制挑战链接</button></div>
+      <div class="fine" id="shareHint" role="status">也可长按图片保存，发给下一位产品经理。</div>
+      <input id="url" aria-label="挑战链接" hidden readonly>
+    </div>
+  </section>
+</main>
+<script src="sound.js"></script>
+<script src="tickets.js"></script>
+<script src="ink.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
